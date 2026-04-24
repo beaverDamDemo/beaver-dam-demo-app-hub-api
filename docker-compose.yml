@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:17.9
+    container_name: beaver_dam_local_db
+    environment:
+      POSTGRES_USER: localuser
+      POSTGRES_PASSWORD: localpass
+      POSTGRES_DB: localdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:

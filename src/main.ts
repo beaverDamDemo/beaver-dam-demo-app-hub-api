@@ -1,5 +1,10 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
+import * as dotenv from 'dotenv';
+
+dotenv.config({
+  path: process.env.NODE_ENV === 'remote' ? '.env.remote' : '.env.local',
+});
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
