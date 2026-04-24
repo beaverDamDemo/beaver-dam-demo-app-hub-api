@@ -3,6 +3,8 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { AuthModule } from './projects/demo-portal/auth/auth.module';
+import { PrismaModule } from './prisma/prisma.module';
 import * as dotenv from 'dotenv';
 
 dotenv.config({
@@ -22,6 +24,8 @@ dotenv.config({
       autoLoadEntities: true,
       synchronize: true,
     }),
+    AuthModule,
+    PrismaModule,
   ],
   controllers: [AppController],
   providers: [AppService],
