@@ -7,6 +7,7 @@ import { PrismaModule } from './prisma/prisma.module';
 import { ConfigModule } from '@nestjs/config';
 import * as dotenv from 'dotenv';
 import { DemoPortalModule } from './projects/demo-portal/demo-portal.module';
+import { FlightsToThailandModule } from './flights-to-thailand/flights-to-thailand/flights-to-thailand.module';
 
 dotenv.config({
   path: process.env.NODE_ENV === 'remote' ? '.env.remote' : '.env.local',
@@ -32,6 +33,7 @@ dotenv.config({
       isGlobal: true,
     }),
     DemoPortalModule,
+    FlightsToThailandModule,
   ],
   controllers: [AppController],
   providers: [AppService],
