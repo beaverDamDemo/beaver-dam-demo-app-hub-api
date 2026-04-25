@@ -13,7 +13,6 @@ import { DemoPortalTodosService } from './demo-portal-todos.service';
 import { JwtAuthGuard } from '../../auth/guards/jwt-auth.guard';
 import { GetUser } from '../../auth/decorators/get-user.decorator';
 
-@UseGuards(JwtAuthGuard)
 @Controller('demo-portal/todos')
 @UseGuards(JwtAuthGuard)
 export class DemoPortalTodosController {

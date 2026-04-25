@@ -6,6 +6,7 @@ import { AuthModule } from './projects/demo-portal/auth/auth.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { ConfigModule } from '@nestjs/config';
 import * as dotenv from 'dotenv';
+import { DemoPortalModule } from './projects/demo-portal/demo-portal.module';
 
 dotenv.config({
   path: process.env.NODE_ENV === 'remote' ? '.env.remote' : '.env.local',
@@ -30,6 +31,7 @@ dotenv.config({
     ConfigModule.forRoot({
       isGlobal: true,
     }),
+    DemoPortalModule,
   ],
   controllers: [AppController],
   providers: [AppService],
