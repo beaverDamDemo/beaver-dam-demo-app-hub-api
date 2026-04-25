@@ -1,45 +1,58 @@
 import { Injectable } from '@nestjs/common';
+import { HttpService } from '@nestjs/axios';
+import { firstValueFrom } from 'rxjs';
+
+export interface Flight {
+  airline?: string;
+  flightNumber?: string;
+  from?: string;
+  to?: string;
+  departureTime?: string;
+  arrivalTime?: string;
+  duration?: string;
+  aircraft?: string;
+  status?: string;
+
+  arrival?: {
+    iata?: string;
+  };
+}
 
 @Injectable()
 export class FlightsToThailandService {
-  getFlightsToThailand() {
-    return [
-      {
-        id: 1,
-        airline: 'Turkish Airlines',
-        flightNumber: 'TK123',
-        from: 'LJU',
-        to: 'BKK',
-        departureTime: '2024-05-01T08:30:00Z',
-        arrivalTime: '2024-05-01T22:10:00Z',
-        duration: '10h 40m',
-        aircraft: 'Boeing 777-300ER',
-        status: 'scheduled',
-      },
-      {
-        id: 2,
-        airline: 'Qatar Airways',
-        flightNumber: 'QR220',
-        from: 'VCE',
-        to: 'HKT',
-        departureTime: '2024-05-02T11:15:00Z',
-        arrivalTime: '2024-05-02T23:55:00Z',
-        duration: '10h 40m',
-        aircraft: 'Airbus A350-900',
-        status: 'scheduled',
-      },
-      {
-        id: 3,
-        airline: 'Emirates',
-        flightNumber: 'EK136',
-        from: 'VCE',
-        to: 'DMK',
-        departureTime: '2024-05-03T14:20:00Z',
-        arrivalTime: '2024-05-04T03:10:00Z',
-        duration: '10h 50m',
-        aircraft: 'Boeing 777-300ER',
-        status: 'scheduled',
-      },
-    ];
+  private readonly API_URL = 'http://api.aviationstack.com/v1/flights';
+
+  private readonly THAILAND_IATA = [
+    'BKK',
+    'DMK',
+    'HKT',
+    'CNX',
+    'USM',
+    'KBV',
+    'CEI',
+  ];
+
+  constructor(private http: HttpService) {}
+
+  async getFlightsToThailand(): Promise<Flight[]> {
+    const params = {
+      access_key: process.env.AVIATION_STACK_API_KEY,
+      dep_iata: 'LJU,VCE', // free tier doesn't support OR well, so we filter manually
+    };
+
+    const response = await firstValueFrom(
+      this.http.get(this.API_URL, { params }),
+    );
+
+    const flights = (response.data?.data ?? []) as Flight[];
+
+    // Filter manually for Thailand arrivals
+    return flights.filter((f) => {
+      const iata = f.arrival?.iata;
+      return (
+        typeof iata === 'string' &&
+        this.THAILAND_IATA.includes(iata.toUpperCase())
+      );
+    });
   }
 }

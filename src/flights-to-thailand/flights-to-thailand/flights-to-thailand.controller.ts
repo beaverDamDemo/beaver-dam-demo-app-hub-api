@@ -6,7 +6,7 @@ export class FlightsToThailandController {
   constructor(private service: FlightsToThailandService) {}
 
   @Get('flights-to-thailand')
-  getFlightsToThailand() {
+  async getFlightsToThailand() {
     return this.service.getFlightsToThailand();
   }
 }
