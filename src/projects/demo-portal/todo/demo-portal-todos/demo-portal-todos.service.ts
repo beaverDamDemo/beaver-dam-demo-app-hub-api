@@ -14,40 +14,42 @@ export class DemoPortalTodosService {
     });
   }
 
-  // async findOne(id: number, userId: number) {
-  //   const todo = await this.prisma.demoPortalTodo.findFirst({
-  //     where: { id, userId },
-  //   });
+  async findOne(id: number, userId: number) {
+    const todo = await this.prisma.demoPortalTodo.findFirst({
+      where: { id, userId },
+    });
 
-  //   if (!todo) throw new NotFoundException('Todo not found');
-  //   return todo;
-  // }
+    if (!todo) throw new NotFoundException('Todo not found');
+    return todo;
+  }
 
-  // async create(dto: CreateTodoDto, userId: number) {
-  //   return this.prisma.demoPortalTodo.create({
-  //     data: {
-  //       name: dto.name,
-  //       description: dto.description,
-  //       completed: dto.completed ?? false,
-  //       userId,
-  //     },
-  //   });
-  // }
+  async create(dto: CreateTodoDto, userId: number) {
+    return this.prisma.demoPortalTodo.create({
+      data: {
+        name: dto.name,
+        description: dto.description,
+        completed: false,
+        user: {
+          connect: { id: userId },
+        },
+      },
+    });
+  }
 
-  // async toggleCompleted(id: number, userId: number) {
-  //   const todo = await this.findOne(id, userId);
+  async toggleCompleted(id: number, userId: number) {
+    const todo = await this.findOne(id, userId);
 
-  //   return this.prisma.demoPortalTodo.update({
-  //     where: { id },
-  //     data: { completed: !todo.completed },
-  //   });
-  // }
+    return this.prisma.demoPortalTodo.update({
+      where: { id },
+      data: { completed: !todo.completed },
+    });
+  }
 
-  // async delete(id: number, userId: number) {
-  //   await this.findOne(id, userId);
+  async delete(id: number, userId: number) {
+    await this.findOne(id, userId);
 
-  //   return this.prisma.demoPortalTodo.delete({
-  //     where: { id },
-  //   });
-  // }
+    return this.prisma.demoPortalTodo.delete({
+      where: { id },
+    });
+  }
 }
