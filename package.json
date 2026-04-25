@@ -69,6 +69,11 @@
     "typescript-eslint": "^8.20.0"
   },
   "jest": {
+    "globals": {
+      "ts-jest": {
+        "tsconfig": "tsconfig.spec.json"
+      }
+    },
     "moduleFileExtensions": [
       "js",
       "json",

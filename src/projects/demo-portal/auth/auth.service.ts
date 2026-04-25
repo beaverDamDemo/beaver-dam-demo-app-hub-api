@@ -1,6 +1,6 @@
 import { Injectable, BadRequestException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { PrismaService } from 'src/prisma/prisma.service';
+import { PrismaService } from '../../../prisma/prisma.service';
 import * as bcrypt from 'bcrypt';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
@@ -65,6 +65,7 @@ export class AuthService {
         access_token: token,
       };
     } catch (error: any) {
+      console.error('JWT generation error:', error?.message || error);
       throw new BadRequestException('Could not generate token');
     }
   }
