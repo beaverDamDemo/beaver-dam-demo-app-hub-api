@@ -23,10 +23,12 @@
   },
   "include": [
     "src/**/*.ts",
-    "test/**/*.ts"
+    "test/**/*.ts",
+    "src"
   ],
   "exclude": [
     "node_modules",
-    "dist"
+    "dist",
+    "prisma.config.js"
   ]
 }
