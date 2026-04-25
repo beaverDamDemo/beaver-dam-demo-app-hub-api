@@ -3,6 +3,7 @@
 
 generator client {
   provider = "prisma-client-js"
+  url      = env("DATABASE_URL")
 }
 
 datasource db {
@@ -10,8 +11,19 @@ datasource db {
 }
 
 model DemoPortalUser {
-  id        Int      @id @default(autoincrement())
-  email     String   @unique
+  id        Int              @id @default(autoincrement())
+  email     String           @unique
   password  String
-  createdAt DateTime @default(now())
+  createdAt DateTime         @default(now())
+  todos     DemoPortalTodo[]
+}
+
+model DemoPortalTodo {
+  id          Int            @id @default(autoincrement())
+  name        String
+  description String
+  completed   Boolean        @default(false)
+  createdAt   DateTime       @default(now())
+  userId      Int
+  user        DemoPortalUser @relation(fields: [userId], references: [id])
 }
