@@ -1,8 +1,10 @@
 import { Module } from '@nestjs/common';
 import { AuthModule } from './auth/auth.module';
 import { DemoPortalTodosModule } from './todo/demo-portal-todos/demo-portal-todos.module';
+import { HttpModule } from '@nestjs/axios';
 
 @Module({
-  imports: [AuthModule, DemoPortalTodosModule],
+  imports: [AuthModule, DemoPortalTodosModule, HttpModule],
+  controllers: [],
 })
 export class DemoPortalModule {}

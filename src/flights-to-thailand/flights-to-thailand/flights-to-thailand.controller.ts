@@ -1,12 +1,15 @@
 import { Controller, Get } from '@nestjs/common';
-import { FlightsToThailandService } from './flights-to-thailand.service';
+import {
+  FlightsToThailandService,
+  FlightWithMetadata,
+} from './flights-to-thailand.service';
 
-@Controller('api')
+@Controller('demo-portal')
 export class FlightsToThailandController {
   constructor(private service: FlightsToThailandService) {}
 
   @Get('flights-to-thailand')
-  async getFlightsToThailand() {
+  getFlightsToThailand(): FlightWithMetadata[] {
     return this.service.getFlightsToThailand();
   }
 }

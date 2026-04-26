@@ -7,6 +7,7 @@ import { PrismaModule } from './prisma/prisma.module';
 import { ConfigModule } from '@nestjs/config';
 import * as dotenv from 'dotenv';
 import { DemoPortalModule } from './projects/demo-portal/demo-portal.module';
+import { HttpModule } from '@nestjs/axios';
 import { FlightsToThailandModule } from './flights-to-thailand/flights-to-thailand/flights-to-thailand.module';
 
 dotenv.config({
@@ -34,6 +35,7 @@ dotenv.config({
     }),
     DemoPortalModule,
     FlightsToThailandModule,
+    HttpModule,
   ],
   controllers: [AppController],
   providers: [AppService],
