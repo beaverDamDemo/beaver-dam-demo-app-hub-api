@@ -6,6 +6,7 @@
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
+    "prebuild": "prisma generate",
     "build": "nest build",
     "prestart:dev": "docker-compose up -d",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
