@@ -9,6 +9,7 @@ dotenv.config({
 const allowedOrigins = [
   'https://beaverdamdemo.github.io',
   'http://localhost:3000',
+  'http://localhost:4200',
   'http://localhost:5173',
 ];
 
