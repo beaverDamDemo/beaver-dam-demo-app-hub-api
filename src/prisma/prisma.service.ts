@@ -6,8 +6,12 @@ import { PrismaPg } from '@prisma/adapter-pg';
 @Injectable()
 export class PrismaService extends PrismaClient implements OnModuleInit, OnModuleDestroy {
   constructor() {
+    // strip sslmode so a platform-set 'require'/'verify-full' can't override the ssl object below
+    const url = new URL(process.env.DATABASE_URL!);
+    url.searchParams.delete('sslmode');
+
     const adapter = new PrismaPg({
-      connectionString: process.env.DATABASE_URL!,
+      connectionString: url.toString(),
       // Aiven uses a self-signed CA; skip strict verification for this demo
       ssl: { rejectUnauthorized: false },
     });
