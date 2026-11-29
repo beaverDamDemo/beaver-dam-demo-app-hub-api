@@ -11,8 +11,10 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
 
     const adapter = new PrismaPg({
       connectionString: url.toString(),
-      // Aiven uses a self-signed CA; skip strict verification for this demo
-      ssl: { rejectUnauthorized: false },
+      // Aiven uses a self-signed CA; skip strict verification for this demo.
+      // Local Postgres has no SSL, so DB_SSL=false turns it off.
+      ssl:
+        process.env.DB_SSL === 'false' ? false : { rejectUnauthorized: false },
     });
     super({ adapter });
   }

@@ -1,46 +1,35 @@
 # Demo App Hub API
 
-NestJS API for the Demo Portal, including authentication, todo management, and flights-to-Thailand data.
+NestJS + Prisma (PostgreSQL) backend for the Demo Portal, a collection of small demo apps. It provides user registration and JWT login, per-user todo lists, and sample flights-to-Thailand data.
+
+The `demo-portal-web` frontend uses this API.
 
 ## Setup
 
 ### Local development
 
-Docker Desktop must be running locally. The API needs PostgreSQL, and the `start:dev` command starts the configured database container through Docker Compose.
+Requires Docker Desktop running (`start:dev` starts PostgreSQL via Docker Compose).
 
 ```bash
 npm install
-```
-
-Copy `.env.example` to `.env.local` and set the required values. Then start the API:
-
-```bash
+# copy .env.example to .env.local and fill in values
 npm run start:dev
-```
-
-The development start command also starts PostgreSQL with Docker Compose. Apply Prisma migrations when needed:
-
-```bash
 npx prisma migrate deploy
 ```
 
 ### Production
 
-Production needs Node.js, a reachable PostgreSQL database, and the production environment variables. Docker is not required if PostgreSQL is hosted separately.
+Deployed on [Render](https://render.com) ([dashboard](https://dashboard.render.com/web/srv-danqcg3tqb8s73cpnu1g)), redeployed on every push to `master`. PostgreSQL is hosted on [Aiven](https://aiven.io).
 
-Set `NODE_ENV=remote` so the app loads `.env.remote`, or provide the same variables through your deployment platform. Do not commit production secrets.
+Set `NODE_ENV=remote` to load `.env.remote`, or provide the variables through the platform. Do not commit secrets.
 
 Required variables:
 
 - `DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD`, `DB_DATABASE`, `DB_SSL`
-- `DATABASE_URL` for Prisma migrations and database access
-- `JWT_SECRET` and `JWT_EXPIRES_IN`
+- `DATABASE_URL`
+- `JWT_SECRET`, `JWT_EXPIRES_IN`
 - `AVIATION_STACK_API_KEY`
-- `PORT` (optional; defaults to `3000`)
-
-Build and run the compiled application:
-
-Make sure `DATABASE_URL` is also available to the shell or deployment platform before running the Prisma migration command.
+- `PORT` (optional, default `3000`)
 
 ```powershell
 $env:NODE_ENV = "remote"
@@ -51,41 +40,37 @@ npm run start:prod
 
 ## API routes
 
-The API listens on `http://localhost:3000` by default.
+Base URL locally: `http://localhost:3000`
 
-### Public routes
+### Public
 
-- `GET /` - basic API response
-- `POST /demo-portal/auth/register` - register a user
-- `POST /demo-portal/auth/login` - log in and receive a JWT
-- `GET /demo-portal/flights-to-thailand` - retrieve flight data
+- `GET /`
+- `GET /health`
+- `GET /demo-portal/health`
+- `POST /demo-portal/auth/register`
+- `POST /demo-portal/auth/login`
+- `GET /demo-portal/flights-to-thailand`
 
-### Authenticated todo routes
+### Todos (require `Authorization: Bearer <token>`)
 
-Send `Authorization: Bearer <token>` with these requests.
-
-- `GET /demo-portal/todos` - list the current user's todos
-- `GET /demo-portal/todos/:id` - get one todo
-- `POST /demo-portal/todos` - create a todo
-- `PUT /demo-portal/todos/:id/completed` - toggle todo completion
-- `DELETE /demo-portal/todos/:id` - delete a todo
+- `GET /demo-portal/todos`
+- `GET /demo-portal/todos/:id`
+- `POST /demo-portal/todos`
+- `PATCH /demo-portal/todos/:id`
+- `PUT /demo-portal/todos/:id/completed`
+- `DELETE /demo-portal/todos/:id`
 
 ## Other commands
 
 ```bash
-# Build
 npm run build
-
-# Unit tests
 npm test
-
-# End-to-end tests
 npm run test:e2e
 ```
 
 ## Project layout
 
-- `src/projects/demo-portal/auth`: registration, login, and JWT authentication
-- `src/projects/demo-portal/todo`: todo endpoints
-- `src/projects/demo-portal/flights-to-thailand`: flights data endpoints
-- `prisma/schema.prisma`: database schema and migrations
+- `src/projects/demo-portal/auth`: registration, login, JWT
+- `src/projects/demo-portal/todo`: todos
+- `src/projects/demo-portal/flights-to-thailand`: flights data
+- `prisma/schema.prisma`: database schema

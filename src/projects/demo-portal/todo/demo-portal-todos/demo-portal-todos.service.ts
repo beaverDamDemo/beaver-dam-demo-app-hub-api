@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../../../prisma/prisma.service';
 import { CreateTodoDto } from '../dto/create-todo.dto';
+import { UpdateTodoDto } from '../dto/update-todo.dto';
 import { DemoPortalTodo } from '@prisma/client';
 
 @Injectable()
@@ -28,10 +29,23 @@ export class DemoPortalTodosService {
       data: {
         name: dto.name,
         description: dto.description,
-        completed: false,
+        completed: dto.completed ?? false,
         user: {
           connect: { id: userId },
         },
+      },
+    });
+  }
+
+  async update(id: number, dto: UpdateTodoDto, userId: number) {
+    await this.findOne(id, userId);
+
+    return this.prisma.demoPortalTodo.update({
+      where: { id },
+      data: {
+        name: dto.name,
+        description: dto.description,
+        completed: dto.completed,
       },
     });
   }

@@ -20,9 +20,12 @@ model DemoPortalUser {
 model DemoPortalTodo {
   id          Int            @id @default(autoincrement())
   name        String
-  description String
+  description String?
   completed   Boolean        @default(false)
   createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @default(now()) @updatedAt
   userId      Int
-  user        DemoPortalUser @relation(fields: [userId], references: [id])
+  user        DemoPortalUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }
