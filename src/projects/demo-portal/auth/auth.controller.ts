@@ -14,7 +14,6 @@ export class AuthController {
 
   @Post('login')
   login(@Body() dto: LoginDto) {
-    console.log('DTO RECEIVED:', dto);
     return this.authService.login(dto);
   }
 }
