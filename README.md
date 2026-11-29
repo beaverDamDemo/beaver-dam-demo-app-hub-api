@@ -62,11 +62,25 @@ Base URL locally: `http://localhost:3000`
 
 ### WebSocket (Socket.IO)
 
-- Namespace `/demo-portal/tank-radio`: dummy WW2 tank crew radio chatter
-  - server → client: `history`, `message`, `acknowledged`
-  - client → server: `join` `{ channels: [...] | 'all' }`, `acknowledge` `{ messageId }`
-  - channels: `intercom`, `platoon`, `company`, `artillery`
-  - `TANK_RADIO_SPEED` (optional) speeds the scenario up, e.g. `10`
+Namespace `/demo-portal/tank-radio` (public): fictional WW2 tank radio chatter. Two scripted battles ("Hill 312", "Tiger at the crossroads") loop for all connected clients at once, and pause when nobody is connected. The listener plays company HQ (Hammer 6).
+
+- Channels: `intercom`, `platoon`, `company`, `artillery` (all joined on connect)
+- Server → client:
+  - `history`: last 50 messages, sent on connect and after `join`
+  - `message`: a new message
+  - `acknowledged` `{ messageId }`
+- Client → server (result returned in the ack callback):
+  - `join` `{ channels: [...] | 'all' }`
+  - `acknowledge` `{ messageId }`: for messages with `requiresAck`; HQ's reply is broadcast
+- Message: `id`, `timestamp`, `scenario { id, title }`, `channel`, `from { callsign, role }`, `to`, `priority`, `text`, `requiresAck`, `acknowledged`, `source` (`script` | `listener`), `replyTo?`
+- `TANK_RADIO_SPEED` (optional env) plays faster, e.g. `10`
+
+```ts
+const socket = io(`${API_URL}/demo-portal/tank-radio`);
+socket.on('message', (m) => console.log(m.from.callsign, m.text));
+```
+
+Battles are in `src/projects/demo-portal/tank-radio/tank-radio.script.ts`.
 
 ## Other commands
 
