@@ -60,6 +60,14 @@ Base URL locally: `http://localhost:3000`
 - `PUT /demo-portal/todos/:id/completed`
 - `DELETE /demo-portal/todos/:id`
 
+### WebSocket (Socket.IO)
+
+- Namespace `/demo-portal/tank-radio`: dummy WW2 tank crew radio chatter
+  - server → client: `history`, `message`, `acknowledged`
+  - client → server: `join` `{ channels: [...] | 'all' }`, `acknowledge` `{ messageId }`
+  - channels: `intercom`, `platoon`, `company`, `artillery`
+  - `TANK_RADIO_SPEED` (optional) speeds the scenario up, e.g. `10`
+
 ## Other commands
 
 ```bash
@@ -73,4 +81,5 @@ npm run test:e2e
 - `src/projects/demo-portal/auth`: registration, login, JWT
 - `src/projects/demo-portal/todo`: todos
 - `src/projects/demo-portal/flights-to-thailand`: flights data
+- `src/projects/demo-portal/tank-radio`: tank radio WebSocket
 - `prisma/schema.prisma`: database schema
