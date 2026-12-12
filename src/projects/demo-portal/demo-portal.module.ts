@@ -4,9 +4,10 @@ import { DemoPortalTodosModule } from './todo/demo-portal-todos/demo-portal-todo
 import { HttpModule } from '@nestjs/axios';
 import { DemoPortalController } from './demo-portal.controller';
 import { TankRadioModule } from './tank-radio/tank-radio.module';
+import { ProfileModule } from './profile/profile.module';
 
 @Module({
-  imports: [AuthModule, DemoPortalTodosModule, HttpModule, TankRadioModule],
+  imports: [AuthModule, DemoPortalTodosModule, HttpModule, TankRadioModule, ProfileModule],
   controllers: [DemoPortalController],
 })
 export class DemoPortalModule {}

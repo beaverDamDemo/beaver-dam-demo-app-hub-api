@@ -10,11 +10,18 @@ datasource db {
 }
 
 model DemoPortalUser {
-  id        Int              @id @default(autoincrement())
-  email     String           @unique
-  password  String
-  createdAt DateTime         @default(now())
-  todos     DemoPortalTodo[]
+  id          Int              @id @default(autoincrement())
+  email       String           @unique
+  password    String
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @default(now()) @updatedAt
+  displayName String?          @db.VarChar(50)
+  jobTitle    String?          @db.VarChar(80)
+  location    String?          @db.VarChar(80)
+  bio         String?          @db.VarChar(500)
+  // S3 object key of the current avatar; the URL is signed per request
+  avatarKey   String?
+  todos       DemoPortalTodo[]
 }
 
 model DemoPortalTodo {

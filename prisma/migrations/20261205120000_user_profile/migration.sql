@@ -1,0 +1,7 @@
+-- AlterTable
+ALTER TABLE "DemoPortalUser" ADD COLUMN     "avatarKey" TEXT,
+ADD COLUMN     "bio" VARCHAR(500),
+ADD COLUMN     "displayName" VARCHAR(50),
+ADD COLUMN     "jobTitle" VARCHAR(80),
+ADD COLUMN     "location" VARCHAR(80),
+ADD COLUMN     "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP;

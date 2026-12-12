@@ -29,7 +29,28 @@ Required variables:
 - `DATABASE_URL`
 - `JWT_SECRET`, `JWT_EXPIRES_IN`
 - `AVIATION_STACK_API_KEY`
+- `AWS_REGION`, `AWS_S3_BUCKET`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` (avatar uploads; without them uploads return 503 and everything else works)
 - `PORT` (optional, default `3000`)
+
+### Avatar storage (AWS S3)
+
+1. Create a bucket and keep **Block all public access** on. Avatars are served through signed URLs that expire after an hour, so the bucket stays private. No bucket CORS is needed because browsers load them with `<img>`.
+2. Create an IAM user with only this policy (replace `BUCKET`), then create an access key for it:
+
+   ```json
+   {
+     "Version": "2012-10-17",
+     "Statement": [
+       {
+         "Effect": "Allow",
+         "Action": ["s3:PutObject", "s3:GetObject", "s3:DeleteObject"],
+         "Resource": "arn:aws:s3:::BUCKET/demo-portal/avatars/*"
+       }
+     ]
+   }
+   ```
+
+3. Set the four `AWS_*` variables in `.env.local` and on Render.
 
 ```powershell
 $env:NODE_ENV = "remote"
@@ -59,6 +80,15 @@ Base URL locally: `http://localhost:3000`
 - `PATCH /demo-portal/todos/:id`
 - `PUT /demo-portal/todos/:id/completed`
 - `DELETE /demo-portal/todos/:id`
+
+### Profile (require `Authorization: Bearer <token>`)
+
+- `GET /demo-portal/profile`: `id`, `email`, `displayName`, `jobTitle`, `location`, `bio`, `avatarUrl` (signed, valid 1 hour), `memberSince`, `stats { todos, completedTodos }`
+- `PATCH /demo-portal/profile`: any of `displayName` (max 50), `jobTitle` (max 80), `location` (max 80), `bio` (max 500); an empty string clears a field
+- `POST /demo-portal/profile/avatar`: `multipart/form-data`, image in the `avatar` field. JPEG, PNG or WebP up to 5 MB (413 above). The bytes are checked by decoding them, then cropped to 256×256 WebP with EXIF stripped, and stored in S3 under a new key; the previous avatar is deleted.
+- `DELETE /demo-portal/profile/avatar`
+
+All four return the updated profile.
 
 ### WebSocket (Socket.IO)
 
@@ -94,6 +124,7 @@ npm run test:e2e
 
 - `src/projects/demo-portal/auth`: registration, login, JWT
 - `src/projects/demo-portal/todo`: todos
+- `src/projects/demo-portal/profile`: profile and avatar upload (S3)
 - `src/projects/demo-portal/flights-to-thailand`: flights data
 - `src/projects/demo-portal/tank-radio`: tank radio WebSocket
 - `prisma/schema.prisma`: database schema
